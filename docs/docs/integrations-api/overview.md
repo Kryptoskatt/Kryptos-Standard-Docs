@@ -58,7 +58,7 @@ parameters. Account, settings, billing, balance and accounting endpoints return
 2. **Connect a wallet or exchange:** `POST /v1/integrations` with the workspace token. The first sync
    starts on its own.
 3. **Wait for the sync:** poll `GET /v1/integrations/{id}` until `lastSyncStatus` is `completed`, or listen
-   for the `integration.updated` webhook.
+   for the `integration.updated` [webhook](/docs/webhooks/setup).
 4. **Read the data:** transactions, ledgers and holdings, all with the same token.
 
 The [quickstart](/docs/integrations-api/quickstart) walks through these steps with real requests.
@@ -83,7 +83,8 @@ Creating a workspace returns an **access token for that workspace only**. Use it
 ## Limits
 
 Kryptos sets these when it enables your developer workspace; the
-[Developer Portal](/docs/developer-portal#integrations-api-workspaces) shows them.
+[Developer Portal's Connected Accounts page](/docs/developer-portal#integrations-api-workspaces)
+shows them.
 
 | Limit | Default |
 | --- | --- |
