@@ -115,6 +115,10 @@ A wallet with a few hundred transactions usually finishes within a minute or two
 accounts take longer. `GET /v1/sync?workspaceId=…` lists every sync in the workspace. Kryptos keeps
 the integration in sync afterwards; call `POST /v1/integrations/{id}/sync` to sync now.
 
+Instead of polling, you can [set up a webhook](/docs/webhooks/setup) on your developer workspace:
+Integrations API workspaces send `integration.created`, `integration.updated` (each finished sync),
+`integration.failed` and `integration.deleted` like any connected account.
+
 ## 4. Read the transactions
 
 ```bash

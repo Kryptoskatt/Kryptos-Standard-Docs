@@ -1093,7 +1093,7 @@ OAuth-style errors, with no `success` field:
 
 | Status | `error`              | Meaning                                                   | What to do                     |
 | ------ | -------------------- | --------------------------------------------------------- | ------------------------------ |
-| 401    | `invalid_token`      | The access token expired, was revoked, or doesn't exist   | Refresh, then reconnect        |
+| 401    | `unauthorized`       | The access token expired, was revoked, or doesn't exist   | Refresh, then reconnect        |
 | 401    | `invalid_client`     | `Client is inactive`: Kryptos switched your client off    | Contact Kryptos                |
 | 403    | `insufficient_scope` | The token lacks the endpoint's scope (every write, for a Connect token) | Read only; see [Step 4](#step-4-make-api-calls) |
 | 403    | `forbidden` with `"code": "MACHINE_ROUTE_NOT_ALLOWED"` | The endpoint is not available to Connect tokens | See [Step 4](#step-4-make-api-calls) |

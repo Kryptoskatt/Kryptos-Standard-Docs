@@ -16,11 +16,18 @@ Webhooks allow you to receive real-time HTTP POST notifications when events occu
 Webhooks are configured on your **developer workspace**, but they fire for activity in the workspaces
 your users have granted you access to. The rule is:
 
-> You receive an event when it happens in a workspace covered by an active
-> [Kryptos Connect grant](/docs/kryptos-connect/overview) held by one of your OAuth clients.
+> You receive an event when it happens in a workspace covered by an active grant held by one of your
+> clients: a [Kryptos Connect grant](/docs/kryptos-connect/overview) from a user who connected through
+> your OAuth client, or an [Integrations API workspace](/docs/integrations-api/overview) you created
+> (a grant with the `connect:api` scope).
 
-So no extra wiring per user is needed — a user completing the Connect flow automatically becomes a source
-of events, and revoking their grant stops them.
+So no extra wiring per user is needed — a user completing the Connect flow, or a workspace you create
+with `POST /developer/workspaces`, automatically becomes a source of events. For an Integrations API
+workspace, `grant_id` and `workspace_id` on the envelope are that workspace's own.
+
+Revoking a grant stops its events, including ones still in flight: an `integration.deleted` event is
+sent only once the background deletion finishes, so revoking the workspace right after deleting an
+integration can drop it. Wait for the event before you revoke.
 
 ### One delivery per grant
 
