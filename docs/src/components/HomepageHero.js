@@ -53,7 +53,7 @@ export default function HomepageHero() {
             </span>
           </h1>
           <p className="kp-hero__subtitle">
-            Connect to 5,000+ integrations across exchanges, wallets, and blockchains.
+            Connect to 5,500+ integrations across exchanges, wallets, and blockchains.
             Pull holdings, transactions, DeFi, NFTs, and tax data through one API.
           </p>
           <div className="kp-hero__actions">
@@ -71,9 +71,9 @@ export default function HomepageHero() {
       </div>
       <div className="kp-stats">
         {[
-          ["5,000+", "Integrations"],
-          ["200+", "Exchanges"],
-          ["100+", "Blockchains"],
+          ["5,500+", "Integrations"],
+          ["100+", "Exchanges"],
+          ["150+", "Blockchains"],
         ].map(([value, label]) => (
           <div key={label} className="kp-stats__item">
             <span className="kp-stats__value">{value}</span>

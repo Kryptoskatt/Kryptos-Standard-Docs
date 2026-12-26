@@ -22,7 +22,7 @@ account: the workspaces belong to your app.
 
 | Layer | What Kryptos does for each workspace | Read more |
 | --- | --- | --- |
-| **Connections** | 5,000+ sources: wallet addresses on 100+ chains, exchange API keys, CSV uploads. First sync on connect, then kept up to date. | [Integrations](/docs/api/integrations) |
+| **Connections** | 5,500+ sources: wallet addresses on 150+ chains, exchange API keys, CSV uploads. First sync on connect, then kept up to date. | [Integrations](/docs/api/integrations) |
 | **Transactions** | One normalised model for every source: incoming and outgoing assets, fees, a label (trade, deposit, staking reward…), priced per leg in the workspace's currency. Read and write. | [Transactions](/docs/api/transactions), [Ledgers](/docs/api/ledgers) |
 | **Holdings** | Balances, DeFi positions, NFTs and liabilities as each exchange or chain reports them. | [Holdings](/docs/api/holdings) |
 

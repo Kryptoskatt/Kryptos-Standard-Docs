@@ -1,0 +1,62 @@
+# Kryptos developer documentation
+
+> Developer docs for the Kryptos API: one API for crypto portfolio data across 5,500+ integrations (150+ blockchains, 100+ exchanges, 50+ wallets). Read holdings, transactions, ledgers, DeFi positions, NFTs and tax data. Access is through the Integrations API (workspaces you create for your customers), Kryptos Connect (a widget where your users connect their own wallets and exchanges), OAuth 2.0 (Sign in with Kryptos) or API keys. Product site: https://kryptos.io. Full text of the guides: https://docs.kryptos.io/llms-full.txt
+
+## Getting started
+
+- [Introduction](https://docs.kryptos.io/docs/intro): what the Kryptos API covers (holdings, transactions, DeFi, NFTs, portfolio analytics) and which access method fits your app
+- [Developer Portal setup](https://docs.kryptos.io/docs/developer-portal): create a developer workspace, add clients with a client ID and secret, and enable Integrations API workspaces
+- [Changelog](https://docs.kryptos.io/docs/changelog): dated list of changes to the Kryptos API
+
+## Integrations API
+
+- [Integrations API overview](https://docs.kryptos.io/docs/integrations-api/overview): create a workspace per customer with your client credentials, connect wallets, exchange API keys and CSV uploads, then read their data with a workspace token
+- [Integrations API quickstart](https://docs.kryptos.io/docs/integrations-api/quickstart): four requests to create a workspace, connect a wallet and read its transactions
+
+## Kryptos Connect
+
+- [Kryptos Connect overview](https://docs.kryptos.io/docs/kryptos-connect/overview): a widget where your users connect their wallets and exchanges, or their Kryptos account, and agree to share that data with your app
+- [Web SDK](https://docs.kryptos.io/docs/kryptos-connect/web-sdk): React components for the Connect sign-in and wallet connection flow
+- [Mobile SDK](https://docs.kryptos.io/docs/kryptos-connect/mobile-sdk): React Native components for iOS and Android, for Expo and the React Native CLI
+- [Backend implementation](https://docs.kryptos.io/docs/kryptos-connect/backend): server-side link tokens, the public token exchange for access and refresh tokens, and authenticated API calls
+- [Theming and customization](https://docs.kryptos.io/docs/kryptos-connect/css-theming): the `--kc-*` CSS custom properties that style the Connect UI
+- [Examples](https://docs.kryptos.io/docs/kryptos-connect/examples): end-to-end integrations with frontend and backend code
+- [Live demo apps](https://docs.kryptos.io/docs/kryptos-connect/demo-apps): interactive demos that connect a real wallet and call one API each
+
+## Authentication
+
+- [Sign in with Kryptos (OAuth 2.0)](https://docs.kryptos.io/docs/authentication/oauth): authorization code flow with PKCE for apps that act for a Kryptos user inside their own account
+- [API keys](https://docs.kryptos.io/docs/authentication/api-key): server-to-server access to your own workspace, available to paying customers
+
+## AI plugins and MCP
+
+- [MCP integration](https://docs.kryptos.io/docs/mcp/mcp-overview): connect ChatGPT, Claude, Cursor or another MCP client to a Kryptos account and ask about portfolios and transactions in plain English
+- [Connect Kryptos to ChatGPT](https://docs.kryptos.io/docs/mcp/chatgpt): install the Kryptos plugin in ChatGPT, step by step
+
+## Webhooks
+
+- [Webhook setup](https://docs.kryptos.io/docs/webhooks/setup): receive HTTP POST notifications for integration changes, transfer detection and cost basis calculations
+- [Webhook events](https://docs.kryptos.io/docs/webhooks/events): payload structure and the event types for each category
+
+## API reference
+
+- [API reference introduction](https://docs.kryptos.io/docs/api-reference/kryptos-api): entry point to the generated endpoint reference
+- [API overview](https://docs.kryptos.io/docs/api/overview): base URL, authentication, the workspace model, and the response and pagination shapes shared across endpoints
+- [Access by credential](https://docs.kryptos.io/docs/api/access-matrix): which parts of the API each credential type can reach, and the scopes each endpoint needs
+- [Error codes](https://docs.kryptos.io/docs/reference/errors): the three error shapes the API returns and what each code means
+- [TypeScript types](https://docs.kryptos.io/docs/reference/types): standard type definitions used across Kryptos services
+- [Migrating from the previous API](https://docs.kryptos.io/docs/api/migrating-from-connect-apis): what changes when moving from connect.kryptos.io/api (paths, fields, envelopes, headers)
+- [Integrations](https://docs.kryptos.io/docs/api/integrations): connected exchanges, wallets and blockchain addresses, with sync state and per-asset holdings
+- [Providers](https://docs.kryptos.io/docs/api/providers): the public catalogue of supported exchanges, wallets, blockchains and services
+- [Portfolios](https://docs.kryptos.io/docs/api/portfolios): portfolios that group connected accounts inside a workspace, and scoping data to one
+- [Transactions](https://docs.kryptos.io/docs/api/transactions): transaction records, filterable by label, type, account, asset, address and time
+- [Ledgers](https://docs.kryptos.io/docs/api/ledgers): ledger entries, one per asset leg of a transaction (in, out or fee)
+- [Labels](https://docs.kryptos.io/docs/api/labels): canonical transaction labels with their transaction type and tax treatment
+- [Holdings](https://docs.kryptos.io/docs/api/holdings): token balances across connected accounts, with cost basis and live valuation
+- [Assets](https://docs.kryptos.io/docs/api/assets): search the asset catalogue to resolve a symbol or contract address into an assetId
+- [DeFi positions](https://docs.kryptos.io/docs/api/defi): lending, borrowing, staking, farming, derivatives and reward positions across protocols and chains
+- [NFTs](https://docs.kryptos.io/docs/api/nfts): NFT holdings across chains, individually or grouped by collection
+- [Spam](https://docs.kryptos.io/docs/api/spam): assets a workspace has flagged as spam, and what flagging changes
+- [Contacts](https://docs.kryptos.io/docs/api/contacts): named people and companies with their on-chain addresses
+- [Counterparties](https://docs.kryptos.io/docs/api/counterparties): addresses a workspace has transacted with, classified where Kryptos recognises them
+- [User profile](https://docs.kryptos.io/docs/api/userinfo): the authenticated user's profile and the workspaces their data lives in

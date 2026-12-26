@@ -12,7 +12,7 @@ const steps = [
     light: "/img/connect-demo/select-integration.png",
     dark: "/img/connect-demo/select-integration-dark.png",
     title: "Browse integrations",
-    desc: "Search across 5,000+ exchanges, wallets, and blockchains.",
+    desc: "Search across 5,500+ exchanges, wallets, and blockchains.",
   },
   {
     light: "/img/connect-demo/chain-selection.png",
