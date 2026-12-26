@@ -7,7 +7,7 @@ sidebar_position: 2
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-The Kryptos Connect Web SDK provides React components that handle the complete authentication and wallet connection flow. It supports 5000+ DeFi protocols, 100+ exchanges/wallets, and 200+ blockchains.
+The Kryptos Connect Web SDK provides React components that handle the complete authentication and wallet connection flow. It supports 5,500+ integrations: 150+ blockchains, 100+ exchanges and 50+ wallets.
 
 :::info Before you begin
 Make sure you have completed the prerequisites outlined in the [overview](./overview) and set up your server-side integration following the [backend](./backend) guide.

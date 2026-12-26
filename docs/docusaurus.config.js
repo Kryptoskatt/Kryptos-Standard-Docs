@@ -17,6 +17,58 @@ function nodePathFallback() {
   };
 }
 
+/**
+ * Writes build/llms-full.txt: the source text of every docs page that static/llms.txt links to, in the
+ * same order, for AI agents that want the docs in one file. llms.txt stays hand-written and is the
+ * single list of pages; the build fails if it links to a page that does not exist.
+ */
+function llmsFullTxt() {
+  const fs = require("fs");
+  const path = require("path");
+  const SITE = "https://docs.kryptos.io";
+  return {
+    name: "llms-full-txt",
+    async postBuild({ outDir, routesPaths, siteDir }) {
+      const docsDir = path.join(siteDir, "docs");
+      const frontMatter = (src) => src.match(/^---\n([\s\S]*?)\n---\n?/);
+      // Map each docs route ("/docs/<dir>/<id>") to its source file, using the front matter id.
+      const byRoute = new Map();
+      const walk = (dir) => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const file = path.join(dir, entry.name);
+          if (entry.isDirectory()) walk(file);
+          else if (/\.mdx?$/.test(entry.name)) {
+            const fm = frontMatter(fs.readFileSync(file, "utf8"));
+            const id = fm?.[1].match(/^id:\s*"?([^"\n]+)"?\s*$/m)?.[1];
+            const rel = path.relative(docsDir, dir).split(path.sep).filter(Boolean);
+            const base = id ?? entry.name.replace(/(\.info|\.tag)?\.mdx?$/, "");
+            byRoute.set(`/docs/${[...rel, base].join("/")}`, file);
+          }
+        }
+      };
+      walk(docsDir);
+
+      const index = fs.readFileSync(path.join(siteDir, "static", "llms.txt"), "utf8");
+      const links = [...index.matchAll(/^- \[([^\]]+)\]\((https:\/\/docs\.kryptos\.io(\/[^)]*))\)/gm)];
+      const sections = [];
+      for (const [, title, url, route] of links) {
+        const file = byRoute.get(route);
+        if (!file || !routesPaths.includes(route)) {
+          throw new Error(`static/llms.txt links to ${url}, which is not a docs page in this build`);
+        }
+        const src = fs.readFileSync(file, "utf8");
+        const body = src
+          .slice(frontMatter(src)?.[0].length ?? 0)
+          .replace(/^import .*$\n?/gm, "")
+          .trim();
+        sections.push(`# ${title}\n\nSource: ${url}\n\n${body}\n`);
+      }
+      const header = index.split("\n## ")[0].trim();
+      fs.writeFileSync(path.join(outDir, "llms-full.txt"), `${header}\n\n${sections.join("\n---\n\n")}`);
+    },
+  };
+}
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: "Kryptos",
@@ -54,7 +106,7 @@ const config = {
       attributes: {
         name: "description",
         content:
-          "Kryptos API documentation — connect to 5,000+ exchanges, wallets, and blockchains. " +
+          "Kryptos API documentation: connect to 5,500+ exchanges, wallets, and blockchains. " +
           "Access crypto holdings, transactions, DeFi positions, NFTs, and tax data through one unified API.",
       },
     },
@@ -70,7 +122,7 @@ const config = {
       attributes: {
         property: "og:description",
         content:
-          "One API for all crypto portfolio data. Connect 5,000+ integrations across exchanges, wallets, and blockchains.",
+          "One API for all crypto portfolio data. Connect 5,500+ integrations across exchanges, wallets, and blockchains.",
       },
     },
     {
@@ -85,7 +137,7 @@ const config = {
       attributes: {
         name: "twitter:description",
         content:
-          "One API for all crypto portfolio data. Connect 5,000+ integrations across exchanges, wallets, and blockchains.",
+          "One API for all crypto portfolio data. Connect 5,500+ integrations across exchanges, wallets, and blockchains.",
       },
     },
   ],
@@ -140,6 +192,7 @@ const config = {
     ],
     "docusaurus-plugin-sass",
     nodePathFallback,
+    llmsFullTxt,
   ],
 
   presets: [
