@@ -106,7 +106,7 @@ const config = {
       attributes: {
         name: "description",
         content:
-          "Kryptos API documentation — connect to 5,500+ exchanges, wallets, and blockchains. " +
+          "Kryptos API documentation: connect to 5,500+ exchanges, wallets, and blockchains. " +
           "Access crypto holdings, transactions, DeFi positions, NFTs, and tax data through one unified API.",
       },
     },
